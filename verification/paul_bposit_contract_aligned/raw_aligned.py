@@ -93,7 +93,7 @@ def main():
                     help='Drain/check only at initialization boundaries, allowing overlapping additions')
     a = ap.parse_args()
     src, out = a.source.resolve(), a.directory.resolve()
-    m = json.loads((src/'manifest.json').read_text())
+    m = json.loads((Path(__file__).with_name('raw_inputs.json')).read_text())
     for name, expected_hash in m['source_sha256'].items():
         if hashlib.sha256((src/name).read_bytes()).hexdigest() != expected_hash:
             raise ValueError(f'Input snapshot differs from its manifest: {name}')
@@ -232,7 +232,7 @@ endmodule
 endpackage
 '''
     (out/'RawQuireTb.bsv').write_text(tb)
-    mel, code = src/'Melodica/src_bsv', src/'Code'
+    mel, code = src/'Melodica/src_bsv', src/'Learn_Bluespec_and_RISCV_Design/Code'
     paths = [out, mel, mel/'Fused_Op', mel/'lib', mel/'common',
              code/'vendor/bsc-contrib_Misc', code/'src_Common']
     env = dict(os.environ, PATH=str(Path(os.environ.get('BSC',ROOT/'bsc/bin/bsc')).parent)+':'+os.environ['PATH'])
@@ -241,7 +241,7 @@ endpackage
                   fraction_bits=fraction, checks=len(rows), raw_checks=len(check_indices),
                   burst=a.burst, status='INCOMPLETE',
                   created_utc=datetime.now(timezone.utc).isoformat(),
-                  source_manifest_sha256=hashlib.sha256((src/'manifest.json').read_bytes()).hexdigest(),
+                  source_manifest_sha256=hashlib.sha256((Path(__file__).with_name('raw_inputs.json')).read_bytes()).hexdigest(),
                   quire_original_sha256=hashlib.sha256(original.encode()).hexdigest(),
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   instrumentation='output-local guarded read-only raw observation; '+
