@@ -2,6 +2,14 @@
 
 This project integrates the hardware Posit arithmetic unit from **Melodica** into the **Fife RISC-V Core** (from the *Learn Bluespec and RISCV* repository).
 
+## Verification scope: 32-bit Variant A (rs=6, es=2)
+
+The [verification report](verification/paul_bposit_contract_aligned/verification_report.md) records 28 matched golden words and 36 ordered processor programs. Twelve workload images reached terminal PASS; that is not a numerical audit of those workloads.
+
+No execution evidence was established for the separate 24 arithmetic assertions, six precise-state programs, 61 timer-interrupt programs, reserved funct7/funct3 tests, or eight audited numerical workload successors. These are not passes. The results do not establish correctness for other es/rs settings.
+
+See the [release audit](RELEASE_AUDIT.md) for source pins and clean-checkout checks.
+
 ## Overview
 
 The core objective of this project is to port the custom posit arithmetic operations from the Melodica hardware into the Fife pipeline, creating a unified RISC-V core capable of executing both standard integer instructions and custom posit arithmetic instructions as a coprocessor or custom-0 extension.
